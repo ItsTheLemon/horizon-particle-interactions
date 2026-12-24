@@ -1,0 +1,324 @@
+id = "eg_particle_interactions"
+name = "Particle Interactions"
+version = "0.10.5"
+authors = ["enchanted_games (original)", "ItsTheLemon (Horizon port)"]
+license = "CC-BY-NC-4.0"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+# YACL's textures and font (LGPL-3.0, src/yacl).
+namespaces = ["eg_particle_interactions_yacl"]
+description = "New particles when you place, break and use blocks and items, from falling petals to sparks. Unofficial Horizon port of Particle Interactions by Enchanted_Games, https://github.com/Enchanted-Games/block-place-particles."
+credits = "Original mod: Particle Interactions by Enchanted_Games, https://modrinth.com/mod/particle-interactions"
+homepage = "https://github.com/ItsTheLemon/horizon-particle-interactions"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[native.module]]
+id = "resources"
+file = "crates/horizon-client/src/game/interface/client_ambient.rs"
+name = "pi_resources_eg_particle_interactions"
+source = "src/game/resources.rs"
+
+[[native.module]]
+id = "particles"
+file = "crates/horizon-client/src/game/interface/client_ambient.rs"
+name = "pi_particles_eg_particle_interactions"
+source = "src/game/particles.rs"
+
+[[native.module]]
+id = "shapes"
+file = "crates/horizon-client/src/game/interface/client_ambient.rs"
+name = "pi_shapes_eg_particle_interactions"
+source = "src/game/shapes.rs"
+
+[[native.module]]
+id = "emit"
+file = "crates/horizon-client/src/game/interface/client_ambient.rs"
+name = "pi_emit_eg_particle_interactions"
+source = "src/game/emit.rs"
+
+[[native.module]]
+id = "types"
+file = "crates/horizon-client/src/game/interface/client_ambient.rs"
+name = "pi_types_eg_particle_interactions"
+source = "src/game/types.rs"
+
+[[native.module]]
+id = "spawn"
+file = "crates/horizon-client/src/game/interface/client_ambient.rs"
+name = "pi_spawn_eg_particle_interactions"
+source = "src/game/spawn.rs"
+
+[[native.module]]
+id = "events"
+file = "crates/horizon-client/src/game/interface/client_ambient.rs"
+name = "pi_events_eg_particle_interactions"
+source = "src/game/events.rs"
+
+[[native.mixin]]
+id = "destroy"
+target = "horizon_client::game::block_particles::Game<'_>::destroy_particles"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/destroy.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "pos", ty = "[i32; 3]", value = "pos" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+[[native.mixin]]
+id = "crack"
+target = "horizon_client::game::block_particles::Game<'_>::crack_particle"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/crack.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "pos", ty = "[i32; 3]", value = "pos" },
+    { name = "face", ty = "[i32; 3]", value = "face" },
+    { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+[[native.mixin]]
+id = "level_events"
+target = "horizon_client::game::lan::Game<'_>::lan_record_events"
+kind = "HEAD"
+helper = "src/mixin/level_events.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "events", ty = "&[horizon_world::level::LevelEvent]", value = "events" },
+]
+
+[[native.mixin]]
+id = "smash"
+target = "horizon_client::game::mace::Game<'_>::smash_dust"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/smash.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "pos", ty = "horizon_core::position::BlockPos", value = "pos" },
+    { name = "count", ty = "i32", value = "count" },
+]
+
+[[native.mixin]]
+id = "animate"
+target = "horizon_client::game::native_hooks::block_animate_tick::Game<'_>::native_block_animate_tick"
+kind = "HEAD"
+helper = "src/mixin/animate.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "state", ty = "horizon_world::registry::BlockStateId", value = "state" },
+    { name = "pos", ty = "[i32; 3]", value = "pos" },
+]
+
+[[native.mixin]]
+id = "animate_mode"
+target = "horizon_client::game::render_tick::Game<'_>::tick_particle_spawns"
+kind = "WRAP_OPERATION"
+selector = "animate_tick"
+ordinal = 0
+require = 1
+helper = "src/mixin/animate_mode.rs"
+bindings = [
+    { name = "tables", ty = "&horizon_client::animate_tick::AnimateTables", value = "$arg0" },
+    { name = "engine", ty = "&mut horizon_client::particles::ParticleEngine", value = "$arg1" },
+    { name = "ctx", ty = "&horizon_client::animate_tick::AnimateContext<'_>", value = "$arg2" },
+    { name = "player", ty = "[i32; 3]", value = "$arg3" },
+    { name = "picked", ty = "Option<&mut Vec<horizon_client::animate_tick::AnimatePick>>", value = "$arg4" },
+    { name = "operation", ty = "impl FnOnce(&horizon_client::animate_tick::AnimateTables, &mut horizon_client::particles::ParticleEngine, &horizon_client::animate_tick::AnimateContext<'_>, [i32; 3], Option<&mut Vec<horizon_client::animate_tick::AnimatePick>>) -> ()", value = "$operation" },
+]
+
+[[native.mixin]]
+id = "add_particle"
+target = "horizon_client_render::particles::ParticleEngine::add_with"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/add_particle.rs"
+bindings = [
+    { name = "engine", ty = "&mut ParticleEngine", value = "&mut *self" },
+    { name = "options", ty = "&ParticleOptions", value = "options" },
+    { name = "position", ty = "[f64; 3]", value = "p" },
+    { name = "velocity", ty = "[f64; 3]", value = "v" },
+]
+
+[[native.mixin]]
+id = "particle_sprite"
+target = "horizon_client::game::block_particles::Game<'_>::particle_sprite"
+kind = "HEAD"
+helper = "src/mixin/particle_sprite.rs"
+bindings = [
+    { name = "state", ty = "BlockStateId", value = "state" },
+]
+
+[[native.mixin]]
+id = "brush"
+target = "horizon_client::game::brush::Game<'_>::brush_dust"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/brush.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "hit", ty = "&Hit", value = "hit" },
+    { name = "off_hand", ty = "bool", value = "off_hand" },
+]
+
+[[native.mixin]]
+id = "before_remote_use"
+target = "horizon_client::game::remote::interaction_prediction::Game<'_>::remote_use_item_on"
+kind = "HEAD"
+helper = "src/mixin/before_remote_use.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "hand", ty = "Hand", value = "hand" },
+]
+
+[[native.mixin]]
+id = "frame_interact"
+target = "horizon_client::game::frames::Game<'_>::interact_frame"
+kind = "HEAD"
+helper = "src/mixin/frame_interact.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "target", ty = "Option<InteractTarget>", value = "target" },
+]
+
+[[native.mixin]]
+id = "frame_hurt"
+target = "horizon_client::game::frames::Game<'_>::strike_frame"
+kind = "HEAD"
+helper = "src/mixin/frame_hurt.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+[[native.mixin]]
+id = "frame_attacked"
+target = "horizon_client::game::remote::attack_target::Game<'_>::remote_attack_entity"
+kind = "HEAD"
+helper = "src/mixin/frame_attacked.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "id", ty = "i32", value = "id" },
+]
+
+[[native.mixin]]
+id = "burst"
+target = "horizon_client::game::creatures::Game<'_>::item_burst"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/burst.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "at", ty = "[f64; 3]", value = "at" },
+    { name = "p", ty = "&Projectile", value = "p" },
+]
+
+[[native.mixin]]
+id = "tick"
+target = "horizon_client::game::render_tick::Game<'_>::tick_particle_engine"
+kind = "RETURN"
+helper = "src/mixin/tick.rs"
+bindings = [
+    { name = "value", ty = "()", value = "$value" },
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "draw"
+target = "horizon_client::game::Game<'_>::client_particle_geometry"
+kind = "HEAD"
+helper = "src/mixin/draw.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "camera", ty = "glam::DVec3", value = "camera" },
+    { name = "alpha", ty = "f64", value = "alpha" },
+    { name = "out", ty = "&mut Vec<Vertex>", value = "&mut *out" },
+]
+
+[[native.mixin]]
+id = "item_splash"
+target = "horizon_client::game::Game<'_>::apply_item_splash"
+kind = "HEAD"
+helper = "src/mixin/item_splash.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "splash", ty = "&horizon_client::entities::ItemSplash", value = "&splash" },
+]
+
+[[native.mixin]]
+id = "motion_splash"
+target = "horizon_client::game::remote::tick::Game<'_>::play_remote_motion_events"
+kind = "HEAD"
+helper = "src/mixin/motion_splash.rs"
+bindings = [
+    { name = "events", ty = "&[horizon_client::motion::MotionEvent]", value = "&events" },
+]
+
+[[native.mixin]]
+id = "mob_splash"
+target = "horizon_client::game::creatures::Game<'_>::handle_mob_events_reusable"
+kind = "HEAD"
+helper = "src/mixin/mob_splash.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "events", ty = "&mut Vec<MobEvent>", value = "&mut *events" },
+]
+
+[[native.mixin]]
+id = "before_use"
+target = "horizon_client::game::native_hooks::item_fallthrough::Game<'_>::use_target_then_item"
+kind = "HEAD"
+helper = "src/mixin/before_use.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "hit", ty = "&crate::game::Hit", value = "hit" },
+]
+
+[[native.mixin]]
+id = "honey"
+target = "horizon_client::game::beehives::Game<'_>::use_beehive"
+kind = "HEAD"
+helper = "src/mixin/honey.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "pos", ty = "[i32; 3]", value = "pos" },
+    { name = "held", ty = "Option<&ItemStack>", value = "held" },
+]
+
+# `ModMenuCompat`: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "frame_used"
+target = "horizon_client::game::remote::interaction_prediction::Game<'_>::remote_use_entity"
+kind = "HEAD"
+helper = "src/mixin/frame_used.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "hand", ty = "Hand", value = "hand" },
+]
