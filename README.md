@@ -6,6 +6,8 @@
 
 A port of the Fabric mod [Particle Interactions](https://modrinth.com/mod/particle-interactions) by **Enchanted_Games** to [Horizon](https://playhorizon.dev), the Rust rewrite of Minecraft: Java Edition.
 
+**This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
+
 ![Breaking cherry leaves](screenshots/leaves.jpg)
 
 ## Download
