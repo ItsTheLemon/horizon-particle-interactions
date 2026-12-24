@@ -1,6 +1,6 @@
 id = "eg_particle_interactions"
 name = "Particle Interactions"
-version = "0.10.5"
+version = "0.10.5-26.3"
 authors = ["enchanted_games (original)", "ItsTheLemon (Horizon port)"]
 license = "CC-BY-NC-4.0"
 api = "0.2"
@@ -13,8 +13,8 @@ credits = "Original mod: Particle Interactions by Enchanted_Games, https://modri
 homepage = "https://github.com/ItsTheLemon/horizon-particle-interactions"
 
 [native]
-game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[native.module]]
