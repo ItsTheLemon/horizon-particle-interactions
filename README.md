@@ -14,6 +14,7 @@ A port of the Fabric mod [Particle Interactions](https://modrinth.com/mod/partic
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [0.10.5-h1](https://github.com/ItsTheLemon/horizon-particle-interactions/releases/tag/v0.10.5-h1) | [eg_particle_interactions-0.10.5-h1.hmod](https://github.com/ItsTheLemon/horizon-particle-interactions/releases/download/v0.10.5-h1/eg_particle_interactions-0.10.5-h1.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [0.10.5](https://github.com/ItsTheLemon/horizon-particle-interactions/releases/tag/v0.10.5) | [eg_particle_interactions-0.10.5.hmod](https://github.com/ItsTheLemon/horizon-particle-interactions/releases/download/v0.10.5/eg_particle_interactions-0.10.5.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [0.10.5-26.3](https://github.com/ItsTheLemon/horizon-particle-interactions/releases/tag/v0.10.5-26.3) | [eg_particle_interactions-0.10.5-26.3.hmod](https://github.com/ItsTheLemon/horizon-particle-interactions/releases/download/v0.10.5-26.3/eg_particle_interactions-0.10.5-26.3.hmod) |
 
