@@ -8,7 +8,7 @@ A port of the Fabric mod [Particle Interactions](https://modrinth.com/mod/partic
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![Breaking cherry leaves](screenshots/leaves.jpg)
+![Petals from cherry leaves, bits of the block when you place and break it](screenshots/particles.gif)
 
 ## Download
 
@@ -51,11 +51,11 @@ Particle Interactions gives these moments their own look. Leaves break into leav
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![Placing cherry planks between two furnaces](screenshots/place.jpg)
-*Placing cherry planks between two furnaces*
+![Breaking cherry leaves](screenshots/leaves.jpg)
+*Breaking cherry leaves*
 
-![Breaking the planks](screenshots/break.jpg)
-*Breaking the planks*
+![Placing cherry planks](screenshots/place.jpg)
+*Placing cherry planks*
 
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*
